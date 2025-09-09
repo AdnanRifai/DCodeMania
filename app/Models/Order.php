@@ -28,8 +28,9 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
-    public function address()
+    public function addresses() 
     {
-        return $this->hasOne(Address::class);
+        return $this->hasMany(\App\Models\Address::class);
     }
+
 }
