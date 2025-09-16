@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Helpers;
+namespace App\Helper;
 
 use App\Models\Product;
 use Illuminate\Support\Facades\Cookie;
@@ -10,19 +10,19 @@ class CartManagement {
     static public function addItemToCart($product_id){
         $cart_items = self::getCartItemFromCookie();
 
-        $exlisting_item = null;
+        $existing_item = null;
 
         foreach($cart_items as $key => $item) {
             if($item['product_id'] == $product_id){
-                $exlisting_item = $key;
+                $existing_item = $key;
                 break;
             }
         }
 
-        if($exlisting_item != null) {
-            $cart_items[$exlisting_item]['quantity']++;
-            $cart_items[$exlisting_item]['total_amount'] = $cart_items[$exlisting_item]['quantity'] * 
-            $cart_items[$exlisting_item]['unit_amount'];
+        if($existing_item != null) {
+            $cart_items[$existing_item]['quantity']++;
+            $cart_items[$existing_item]['total_amount'] = $cart_items[$existing_item]['quantity'] * 
+            $cart_items[$existing_item]['unit_amount'];
         } else {
             $product = Product::where('id', $product_id)->first(['id', 'name', 'price', 'images']);
             if($product) {
@@ -67,7 +67,7 @@ class CartManagement {
 
     // get all cart items from cookie
     static public function getCartItemFromCookie() {
-        $cart_items = json_decode(cookie::get('cart_items', true));
+        $cart_items = json_decode(Cookie::get('cart_items'), true);
         if (!$cart_items) {
             $cart_items = [];
         }
@@ -77,7 +77,7 @@ class CartManagement {
 
     // increment item quantity 
     static public function incrementQuantityToCartItem($product_id) {
-        $cart_items = self::getCartItemFromCookie();
+        $cart_items = self::getCartItemFromCookie(); 
 
         foreach ($cart_items as $key => $item) {
             if ($item['product_id'] == $product_id) {
@@ -96,7 +96,7 @@ class CartManagement {
         $cart_items = self::getCartItemFromCookie();
 
         foreach ($cart_items as $key => $item) {
-            if ($item['product_id'] == $product_id) {
+            if ($item['product_id'] == $product_id) { 
                 if ($cart_items[$key]['quantity'] > 1) {
                     $cart_items[$key]['quantity']--;
                     $cart_items[$key]['total_amount'] = $cart_items[$key]['quantity'] * $cart_items[$key]['unit_amount'];

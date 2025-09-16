@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Helper\CartManagement;
+use App\Livewire\Partials\Navbar;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -9,6 +11,7 @@ use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 
 #[Title('Product Page - DCodeMania')]
 class ProductPage extends Component
@@ -32,6 +35,17 @@ class ProductPage extends Component
 
     #[Url]
     public $sort = 'latest';
+
+    public function addToCart($product_id) {
+        $total_count = CartManagement::addItemToCart($product_id);
+
+        $this->dispatch('update-cart-count', total_count: $total_count)->to(Navbar::class);
+
+        LivewireAlert::title('Item Saved')
+            ->text('The item has been successfully saved to the database.')
+            ->success()
+            ->show();
+    }
 
     public function render()
     {
